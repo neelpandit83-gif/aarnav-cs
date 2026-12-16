@@ -1,0 +1,129 @@
+
+size = int(input("Enter the size of queue: "))
+
+Q = [None] * size
+
+front = -1
+rear = -1
+
+# Function to check whether queue is empty
+def Empty(front):
+    if front == -1:
+        return True
+    else:
+        return False
+
+# Function to check whether queue is full
+def Full(rear):
+    if rear == size - 1:
+        return True
+    else:
+        return False
+
+# Function to add an event
+def Enqueue(front, rear):
+    if Full(rear):
+        print("Queue is Full")
+    else:
+        Event = input("Enter Event: ").capitalize()
+
+        if front == -1:
+            front = 0
+
+        rear = rear + 1
+        Q[rear] = Event
+
+        print("Event is added successfully")
+
+    return front, rear
+
+# Function to process and remove first event
+def Dequeue(front, rear):
+    if Empty(front):
+        print("Queue is Empty")
+    else:
+        print("Processing Event:", Q[front])
+
+        if front == rear:
+            front = -1
+            rear = -1
+        else:
+            front = front + 1
+
+    return front, rear
+
+# Function to display pending events
+def Display(front, rear):
+    if Empty(front):
+        print("No pending events")
+    else:
+        print("All pending events:")
+
+        i = front
+        while i <= rear:
+            print(Q[i])
+            i = i + 1
+
+# Function to cancel a particular event
+def Cancel(front, rear):
+    if Empty(front):
+        print("Queue is Empty")
+    else:
+        Event = input("Enter Event to cancel: ").capitalize()
+
+        i = front
+
+        # Search for the event
+        while i <= rear:
+            if Q[i] == Event:
+                break
+            i = i + 1
+
+        if i > rear:
+            print("Event not found")
+        else:
+            # Shift elements
+            while i < rear:
+                Q[i] = Q[i + 1]
+                i = i + 1
+
+            Q[rear] = None
+            rear = rear - 1
+
+            if rear < front:
+                front = -1
+                rear = -1
+
+            print("Event cancelled successfully")
+
+    return front, rear
+
+# Menu driven program
+while True:
+    print("\n*** MENU ***")
+    print("1. Add Event")
+    print("2. Process Next Event")
+    print("3. Display Pending Events")
+    print("4. Cancel an Event")
+    print("5. Exit Program")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        front, rear = Enqueue(front, rear)
+
+    elif choice == 2:
+        front, rear = Dequeue(front, rear)
+
+    elif choice == 3:
+        Display(front, rear)
+
+    elif choice == 4:
+        front, rear = Cancel(front, rear)
+
+    elif choice == 5:
+        print("----- Program Ended -----")
+        break
+
+    else:
+        print("Invalid choice! Please enter a valid choice.")
