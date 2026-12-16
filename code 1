@@ -1,0 +1,76 @@
+
+n = int(input("Enter num of customers: "))
+
+acc_id = []
+
+for i in range(n):
+    a_id = int(input("Enter acc ID: "))
+    acc_id.append(a_id)
+
+
+# Function for Linear Search
+def linearsearch(acc_id, key):
+    for i in range(len(acc_id)):
+        if acc_id[i] == key:
+            return i
+    return -1
+
+
+# Function for Binary Search
+def binarysearch(acc_id, key):
+    left = 0
+    right = len(acc_id) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        if acc_id[mid] == key:
+            return mid
+
+        elif acc_id[mid] < key:
+            left = mid + 1
+
+        else:
+            right = mid - 1
+
+    return -1
+
+
+# Menu driven program
+while True:
+    print("\n*** MENU ***")
+    print("1. Linear Search")
+    print("2. Binary Search")
+    print("3. Exit Program")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        key = int(input("Enter acc ID to search: "))
+        result = linearsearch(acc_id, key)
+
+        if result != -1:
+            print("Key found at index:", result)
+        else:
+            print("Key not found")
+
+    elif choice == 2:
+        key = int(input("Enter acc ID to search: "))
+
+        sorted_acc_id = sorted(acc_id)
+
+        print("Sorting array for binary search:", sorted_acc_id)
+
+        result = binarysearch(sorted_acc_id, key)
+
+        if result != -1:
+            print("Key found in sorted array at index:", result)
+        else:
+            print("Key not found")
+
+    elif choice == 3:
+        print("-----Program Ended------")
+        break
+
+    else:
+        print("Invalid choice! Please enter a valid choice.")
