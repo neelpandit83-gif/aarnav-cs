@@ -1,0 +1,108 @@
+
+ht_size = int(input("Enter the size of hash table: "))
+
+ht = [-1] * ht_size
+
+def hash_function(key):
+    return key % ht_size
+
+# Function to insert a key-value pair
+def insert(key, value):
+    index = hash_function(key)
+    start_index = index
+
+    while ht[index] != -1:
+        if ht[index][0] == key:
+            print("Key already exists")
+            return
+
+        index = (index + 1) % ht_size
+
+        if index == start_index:
+            print("Hash table is full")
+            return
+
+    ht[index] = (key, value)
+    print("Key-value pair inserted successfully at index", index)
+
+
+# Function to search a key
+def search(key):
+    index = hash_function(key)
+    start_index = index
+
+    while True:
+        if ht[index] != -1 and ht[index][0] == key:
+            return index
+
+        index = (index + 1) % ht_size
+
+        if index == start_index:
+            break
+
+    return -1
+
+
+# Function to delete a key-value pair
+def delete(key):
+    index = hash_function(key)
+    start_index = index
+
+    while ht[index] != -1:
+        if ht[index][0] == key:
+            ht[index] = -1
+            return index
+
+        index = (index + 1) % ht_size
+
+        if index == start_index:
+            break
+
+    return -1
+
+
+# Main menu
+while True:
+    print("\n*** MENU ***")
+    print("1. Insert")
+    print("2. Search")
+    print("3. Delete")
+    print("4. Display")
+    print("5. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        key = int(input("Enter key to Insert: "))
+        value = input("Enter value: ")
+        result = insert(key, value)
+
+    elif choice == 2:
+        key = int(input("Enter key to search: "))
+        result = search(key)
+
+        if result != -1:
+            print("Key found at index:", result)
+            print("Key:", ht[result][0])
+            print("Value:", ht[result][1])
+        else:
+            print("Key not found")
+
+    elif choice == 3:
+        key = int(input("Enter key to Delete: "))
+        result = delete(key)
+
+        if result != -1:
+            print("Key deleted successfully from index:", result)
+        else:
+            print("Key not found to be deleted")
+
+    elif choice == 4:
+        print(ht)
+
+    elif choice == 5:
+        print("-----Program Ended------")
+        break
+
+    else:
+        print("Invalid choice! Please enter a valid choice.")
