@@ -1,0 +1,109 @@
+# Input locations
+
+n = int(input("Enter no. of locations: "))
+
+v = []
+
+for i in range(n):
+    name = input("Enter location: ")
+    v.append(name)
+
+# Create adjacency matrix
+
+matrix = [[0]*n for i in range(n)]
+
+e = int(input("Enter no. of routes: "))
+
+for i in range(e):
+    a, b = input("Enter your route: ").split()
+
+    x = v.index(a)
+    y = v.index(b)
+
+    matrix[x][y] = 1
+    matrix[y][x] = 1
+
+# Create adjacency list
+
+g = {}
+
+for i in range(n):
+    g[v[i]] = []
+
+for i in range(n):
+    for j in range(n):
+        if matrix[i][j] == 1:
+            g[v[i]].append(v[j])
+
+# Function for DFS using adjacency matrix
+
+def DFS(start):
+    print(v[start], end=" ")
+    visited[start] = True
+
+    for i in range(n):
+        if matrix[start][i] == 1 and not visited[i]:
+            DFS(i)
+
+# Function for BFS using adjacency list
+
+def BFS(start):
+    visited = [start]
+    Queue = [start]
+
+    while Queue:
+        x = Queue.pop(0)
+        print(x, end=" ")
+
+        for vertex in g[x]:
+            if vertex not in visited:
+                Queue.append(vertex)
+                visited.append(vertex)
+
+# Menu driven program
+
+while True:
+
+    print("\n\n*** MENU ***")
+    print("1. Display Adjacency Matrix")
+    print("2. Display Adjacency List")
+    print("3. Perform DFS")
+    print("4. Perform BFS")
+    print("5. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        print("Adjacency Matrix:")
+        for row in matrix:
+            print(row)
+
+    elif choice == 2:
+        print("Adjacency List:")
+        print(g)
+
+    elif choice == 3:
+        start = input("Enter starting location: ")
+
+        if start not in v:
+            print("Invalid starting location")
+        else:
+            visited = [False] * n
+            print("DFS Traversal:")
+            DFS(v.index(start))
+
+    elif choice == 4:
+        start = input("Enter starting location: ")
+
+        if start not in v:
+            print("Invalid starting location")
+        else:
+            print("BFS Traversal:")
+            BFS(start)
+
+    elif choice == 5:
+        print("----- Program Ended -----")
+        break
+
+    else:
+        print("Invalid choice! Please enter a valid choice.")
