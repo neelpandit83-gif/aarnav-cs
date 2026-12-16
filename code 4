@@ -1,0 +1,112 @@
+
+Document = ""
+
+size = 100
+
+Undo_stack = [""] * size
+Redo_stack = [""] * size
+
+Top = -1
+Redo_top = -1
+
+
+# Add a word
+def addword(Top, Redo_top, Document):
+
+    word = input("Enter word: ")
+
+    Top = Top + 1
+    Undo_stack[Top] = word
+
+    Document = Document + word + " "
+
+    Redo_top = -1
+
+    print("Word added")
+
+    return Top, Redo_top, Document
+
+
+# Undo a word
+def undo(Top, Redo_top, Document):
+
+    if Top == -1:
+        print("Nothing to undo")
+
+    else:
+        word = Undo_stack[Top]
+
+        Top = Top - 1
+
+        Redo_top = Redo_top + 1
+        Redo_stack[Redo_top] = word
+
+        Document = Document[:-(len(word) + 1)]
+
+        print("Undo word:", word)
+
+    return Top, Redo_top, Document
+
+
+# Redo a word
+def redo(Top, Redo_top, Document):
+
+    if Redo_top == -1:
+        print("Nothing to redo")
+
+    else:
+        word = Redo_stack[Redo_top]
+
+        Redo_top = Redo_top - 1
+
+        Top = Top + 1
+        Undo_stack[Top] = word
+
+        Document = Document + word + " "
+
+        print("Redo word:", word)
+
+    return Top, Redo_top, Document
+
+
+# Display document
+def display(Document):
+
+    print("\nCurrent Document:")
+
+    if Document == "":
+        print("Document is Empty")
+    else:
+        print(Document)
+
+
+# Main program
+while True:
+
+    print("\n*** MENU ***")
+    print("1. Make a Change")
+    print("2. Undo Action")
+    print("3. Redo Action")
+    print("4. Display Document")
+    print("5. Exit")
+
+    choice = int(input("Enter choice: "))
+
+    if choice == 1:
+        Top, Redo_top, Document = addword(Top, Redo_top, Document)
+
+    elif choice == 2:
+        Top, Redo_top, Document = undo(Top, Redo_top, Document)
+
+    elif choice == 3:
+        Top, Redo_top, Document = redo(Top, Redo_top, Document)
+
+    elif choice == 4:
+        display(Document)
+
+    elif choice == 5:
+        print("Program Ended")
+        break
+
+    else:
+        print("Invalid choice")
