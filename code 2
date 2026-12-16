@@ -1,0 +1,60 @@
+
+n = int(input("Enter no. of employees: "))
+Salary = []
+
+for i in range(n):
+    sal = float(input("Enter salary: "))
+    Salary.append(sal)
+
+print("unsorted salary")
+print(Salary)
+
+
+def bubblesort(Salary):
+    for i in range(n-1):
+        for j in range(n-i-1):
+            if Salary[j] > Salary[j+1]:
+                Salary[j], Salary[j+1] = Salary[j+1], Salary[j]
+
+
+def selectionsort(Salary):
+    for i in range(n-1):
+        min_index = i
+        for j in range(i+1, n):
+            if Salary[j] < Salary[min_index]:
+                min_index = j
+
+        Salary[i], Salary[min_index] = Salary[min_index], Salary[i]
+
+
+while True:
+    print("\n****MENU****")
+    print("1. BUBBLESORT")
+    print("2. SELECTION SORT")
+    print("3. DISPLAY")
+    print("4. EXIT")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        result = bubblesort(Salary)
+        print("------BUBBLE SORTED SALARY OF EMPLOYEES-----")
+        if result != -1:
+            print(Salary)
+
+    elif choice == 2:
+        result = selectionsort(Salary)
+        print("-----SELECTION SORTED SALARY OF EMPLOYEES-----")
+        if result != -1:
+            print(Salary)
+
+    elif choice == 3:
+        result = Salary[-1:-6:-1]
+        print("Top 5 Salaries:", result)
+
+    elif choice == 4:
+        print("****PROGRAM END****")
+        break
+
+    else:
+        print("INVALID CHOICE! PLEASE ENTER A VALID CHOICE.")
