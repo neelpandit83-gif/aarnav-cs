@@ -1,0 +1,90 @@
+
+# Create hash table of size 10
+
+size = 10
+ht = [[] for i in range(size)]
+
+# Function to insert key-value pair
+
+def insert(key, val):
+    index = key % size
+
+    for elem in ht[index]:
+        if elem[0] == key:
+            elem[1] = val
+            print("Value updated")
+            return
+
+    ht[index].append([key, val])
+    print("Key inserted at index", index)
+
+
+# Function to search for a key
+
+def search(key):
+    index = key % size
+
+    for elem in ht[index]:
+        if elem[0] == key:
+            return elem[1]
+
+    return None
+
+
+# Function to delete a key
+
+def delete(key):
+    index = key % size
+
+    for elem in ht[index]:
+        if elem[0] == key:
+            ht[index].remove(elem)
+            return index
+
+    return -1
+
+
+# Menu driven program
+
+while True:
+    print("\n*** MENU ***")
+    print("1. Insert")
+    print("2. Search")
+    print("3. Delete")
+    print("4. Display")
+    print("5. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        key = int(input("Enter key: "))
+        val = input("Enter value: ")
+        insert(key, val)
+
+    elif choice == 2:
+        key = int(input("Enter key to search: "))
+        result = search(key)
+
+        if result is not None:
+            print("Value found:", result)
+        else:
+            print("Key not found")
+
+    elif choice == 3:
+        key = int(input("Enter key to delete: "))
+        result = delete(key)
+
+        if result != -1:
+            print("Key deleted from index:", result)
+        else:
+            print("Key not found")
+
+    elif choice == 4:
+        print("Hash Table:", ht)
+
+    elif choice == 5:
+        print("----- Program Ended -----")
+        break
+
+    else:
+        print("Invalid choice")
